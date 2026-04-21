@@ -1,0 +1,90 @@
+.info-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  height: 100%;
+}
+
+.info-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-light);
+}
+
+.info-card-header {
+  padding: 1.75rem 2.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.info-card-icon {
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+.info-card-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.info-card-body {
+  padding: 3.5rem 2.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.info-card-footer {
+  padding: 1.5rem 2.5rem;
+  background-color: #f8fafc;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Status Variants */
+.info-card.alert {
+  border-color: rgba(239, 68, 68, 0.15);
+  background: linear-gradient(to bottom right, #ffffff, #fffdfd);
+}
+
+.info-card.alert .info-card-icon {
+  color: var(--accent-red);
+}
+
+.info-card.success {
+  border-color: rgba(16, 185, 129, 0.15);
+  background: linear-gradient(to bottom right, #ffffff, #f9fefb);
+}
+
+.info-card.success .info-card-icon {
+  color: var(--accent-green);
+}
+
+/* Animations for icons within cards */
+.info-card.alert .info-card-icon {
+  animation: shake 4s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: scale(1); }
+  2%, 6% { transform: scale(1.1); }
+  4%, 8% { transform: scale(0.9); }
+  10% { transform: scale(1); }
+}

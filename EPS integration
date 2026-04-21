@@ -1,0 +1,50 @@
+# ESP8266 Hardware Integration Walkthrough
+
+I have integrated the main logic to connect your dashboard with an ESP8266 Wi-Fi module. The dashboard now communicates directly with the module on your local network.
+
+## Key Features Implemented
+
+### 1. Real-time Status Monitoring (Polling)
+The dashboard now pings the ESP8266 every 5 seconds.
+- **ESP Online/Offline:** A status indicator in the header shows if the dashboard can reach the ESP.
+- **Sensor Notifications:** If a sensor sends a trigger to the ESP, the dashboard will automatically show the "Pending Authorization" alert.
+- **State Sync:** If the motor status changes on the hardware (manually or by another device), the "System Control" card will update automatically.
+
+### 2. Remote Motor Control
+- **Open Command:** Clicking "Approve" in the modal sends an HTTP request to `http://<ESP_IP>/open`.
+- **Close Command:** Clicking "Stop System" sends an HTTP request to `http://<ESP_IP>/close`.
+
+### 3. ESP Configuration
+I added a settings menu (gear icon ⚙️) where you can easily change the ESP's IP address. This setting is saved to your browser so you don't have to re-enter it.
+
+---
+
+## How it works (Technical Flow)
+
+```mermaid
+sequenceDiagram
+    participant Sensor
+    participant ESP8266
+    participant Dashboard
+    
+    Sensor->>ESP8266: Trigger detected
+    Dashboard->>ESP8266: GET /status (Polling)
+    ESP8266-->>Dashboard: {"request": true, "motor": "closed"}
+    Dashboard->>Dashboard: Show "Pending Authorization"
+    Dashboard->>Dashboard: User clicks Approve
+    Dashboard->>ESP8266: GET /open
+    ESP8266->>ESP8266: Rotate DC Motor (Forward)
+    ESP8266-->>Dashboard: 200 OK
+    Dashboard->>Dashboard: Set Flow Active
+```
+
+## Verification
+- [x] Background polling logic active.
+- [x] Commands mapped to `open` and `close` endpoints.
+- [x] IP address configuration UI added.
+- [x] Visual indicators for connection status (Online/Offline) added.
+
+> [!TIP]
+> **ESP Code Requirement:** Ensure your ESP8266 returns JSON from `/status` in this format:
+> `{"request": true, "motor": "open"}`
+> And that it handles `/open` and `/close` endpoints.
